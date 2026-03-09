@@ -1,0 +1,64 @@
+import tkinter as tk
+import random
+
+# Window
+root = tk.Tk()
+root.title("Please Forgive Me ❤️")
+root.geometry("600x500")
+root.config(bg="#ffd6e7")
+
+canvas = tk.Canvas(root, width=600, height=500, bg="#ffd6e7", highlightthickness=0)
+canvas.pack()
+
+# Apology text
+text = canvas.create_text(
+    300, 120,
+    text="I'm Really Sorry 😔\nWill You Forgive Me?",
+    font=("Arial", 26, "bold"),
+    fill="black"
+)
+
+# Floating hearts list
+hearts = []
+
+def create_heart():
+    x = random.randint(50, 550)
+    heart = canvas.create_text(x, 500, text="❤️", font=("Arial", 20))
+    hearts.append(heart)
+
+def animate_hearts():
+    for heart in hearts:
+        canvas.move(heart, 0, -2)
+        pos = canvas.coords(heart)
+        if pos[1] < 0:
+            canvas.coords(heart, random.randint(50,550), 500)
+    root.after(50, animate_hearts)
+
+# Create hearts
+for i in range(15):
+    create_heart()
+
+animate_hearts()
+
+# YES button function
+def yes_clicked():
+    canvas.itemconfig(text, text="Thank You For Forgiving Me ❤️🥰")
+    for i in range(20):
+        create_heart()
+
+# NO button function (runs away)
+def move_no(event):
+    x = random.randint(50, 500)
+    y = random.randint(250, 450)
+    no_button.place(x=x, y=y)
+
+# YES button
+yes_button = tk.Button(root, text="Yes ❤️", font=("Arial", 14), command=yes_clicked)
+yes_button.place(x=250, y=250)
+
+# NO button
+no_button = tk.Button(root, text="No 😢", font=("Arial", 14))
+no_button.place(x=330, y=250)
+no_button.bind("<Enter>", move_no)
+
+root.mainloop()
